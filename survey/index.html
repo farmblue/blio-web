@@ -32,7 +32,23 @@
     </div>
   </div>
 
-  <section id="s0">
+  <section id="pick">
+    <h1 style="margin-bottom:4px"><span lang="mr" style="display:block">ताजे मासे, फळे आणि भाज्या: तुमचं मत सांगा</span></h1>
+    <p class="lead" style="font-size:18px;margin:0 0 18px" lang="en">Fresh fish, fruits &amp; vegetables: tell us what you think</p>
+    <div class="panel" style="display:flex;flex-direction:column;gap:2px">
+      <span lang="mr" style="font-weight:600">४-५ मिनिटे · पहिल्या ऑर्डरवर ₹५० सूट</span>
+      <span lang="en" class="muted">4-5 minutes · ₹50 off your first order</span>
+    </div>
+    <h2 style="margin:22px 0 4px"><span lang="mr" style="display:block">तुम्हाला कोणत्या भाषेत पुढे जायचे आहे?</span></h2>
+    <p class="lead" style="margin:0 0 6px" lang="en">Which language would you like to continue in?</p>
+    <div class="nav" style="flex-direction:column">
+      <button class="btn pickBtn" type="button" data-l="mr" lang="mr" style="font-size:22px">मराठी</button>
+      <button class="btn pickBtn" type="button" data-l="en" lang="en" style="font-size:20px;background:var(--paper);color:var(--ground)">English</button>
+    </div>
+    <p class="foot"><span lang="mr">तुमची उत्तरे गोपनीय ठेवली जातील आणि फक्त या अभ्यासासाठी व Blio सेवेच्या नियोजनासाठी वापरली जातील.</span><br><span lang="en">Your answers stay confidential and are used only for this study and to plan the Blio service.</span><br>Farmblue Agrotech Pvt. Ltd. · Blio · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
+  </section>
+
+  <section id="s0" hidden>
     <h1><span class="l-mr" lang="mr">ताजे मासे, फळे आणि भाज्या: तुमचं मत सांगा</span><span class="l-en" lang="en">Fresh fish, fruits &amp; vegetables: tell us what you think</span></h1>
     <p class="lead"><span class="l-mr" lang="mr">नमस्कार! कोल्हापुरातील लोक ताजे मासे, फळे आणि भाज्या कशा खरेदी करतात, याबद्दल आम्ही एक छोटेसे सर्वेक्षण करत आहोत. याला साधारण ४-५ मिनिटे लागतील.</span><span class="l-en" lang="en">Hello! We are running a short survey on how people in Kolhapur buy fresh fish, fruits and vegetables. It takes about 4-5 minutes.</span></p>
     <p class="lead"><span class="l-mr" lang="mr">तुमची उत्तरे गोपनीय ठेवली जातील आणि फक्त या अभ्यासासाठी व Blio सेवेच्या नियोजनासाठी वापरली जातील. सर्वेक्षण पूर्ण केल्यावर Blio कडून एक छोटी भेट!</span><span class="l-en" lang="en">Your answers stay confidential and are used only for this study and to plan the Blio service. A small thank-you gift from Blio when you finish!</span></p>
@@ -171,7 +187,13 @@
   }
   function err(mr, en) { var e = $('#err'); e.textContent = ''; e.appendChild(SurveyForm.h('span', {}, SurveyForm.both(mr, en))); e.hidden = false; }
 
-  $('#start').onclick = function () { t0 = Date.now(); $('#s0').hidden = true; $('#steps').hidden = false; show(0); };
+  $('#start').onclick = function () { t0 = Date.now(); $('#s0').hidden = true; $('#steps').hidden = false; $('.lang').hidden = false; show(0); };
+  [].forEach.call(document.querySelectorAll('.pickBtn'), function (b) {
+    b.onclick = function () { setLang(b.getAttribute('data-l')); t0 = Date.now(); $('#pick').hidden = true; $('#steps').hidden = false; $('.lang').hidden = false; show(0); };
+  });
+  /* first screen: the language chooser, unless the link names a language, the phone already filled it, or the survey is not open */
+  if (pl === 'mr' || pl === 'en' || (prev && !params.has('again')) || !window.SURVEY_API) { $('#pick').hidden = true; $('#s0').hidden = false; }
+  else $('.lang').hidden = true;
   $('#back').onclick = function () { var vis = visibleSteps(), p = vis.indexOf(cur); if (p > 0) show(vis[p - 1]); };
   $('#next').onclick = function () {
     var req = STEPS[cur].ids.filter(function (id) { return byId[id].req; });
